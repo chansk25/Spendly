@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spendly · Expense tracker</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="expenses.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="mark.svg" width="36" height="36" alt="">Spendly</div>
+      <span id="storage"><i data-icon="saved"></i>Saved locally</span>
+      <button id="guideButton" class="quiet"><i data-icon="help"></i>Quick guide</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <h1>Overview</h1>
+      <div class="period">
+        <button id="previous" aria-label="Previous month"><i data-icon="left"></i></button>
+        <label class="month">
+          <i data-icon="calendar"></i><span id="monthText"></span>
+          <input type="month" id="month" aria-label="Choose month" min="1900-01" max="9999-12">
+        </label>
+        <button id="next" aria-label="Next month"><i data-icon="right"></i></button>
+      </div>
+      <button class="primary" id="add"><i data-icon="plus"></i>Add expense</button>
+    </div>
+
+    <div class="summary">
+      <section class="balance card">
+        <div class="balanceLabel"><i data-icon="wallet"></i>Total spent</div>
+        <h2 class="amount"><span>RM</span> <strong id="total"></strong></h2>
+        <img class="wallet" src="wallet.svg" alt="">
+        <div class="stats">
+          <div>Transactions<b id="count"></b></div>
+          <div>Average expense<b id="average"></b></div>
+        </div>
+      </section>
+      <section class="card breakdown">
+        <h2>Spending by category</h2>
+        <div class="chartRow">
+          <div class="donut" id="chart" aria-hidden="true">
+            <div><strong id="categories"></strong><span id="categoryLabel"></span></div>
+          </div>
+          <div id="legend" aria-label="Filter expenses by category"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card ledger">
+      <div class="listBar">
+        <h2>Expenses <span id="results"></span></h2>
+        <label class="control"><i data-icon="search"></i>
+          <input type="search" id="search" aria-label="Search expenses" placeholder="Search expenses" maxlength="60">
+        </label>
+        <label class="control select"><i data-icon="filter"></i>
+          <select id="filter" aria-label="Filter by category"><option value="All">All categories</option></select>
+          <i data-icon="down"></i>
+        </label>
+      </div>
+      <div id="subtotal" hidden></div>
+      <table>
+        <thead><tr><th>Description</th><th>Category</th><th>Date</th>
+          <th class="numeric">Amount</th><th aria-label="Actions"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>
+        <h3 id="emptyText"></h3>
+        <button class="quiet" id="emptyAction"></button>
+      </div>
+    </section>
+  </main>
+
+  <template id="row">
+    <tr>
+      <td><div class="description"><span class="tile"></span><div><b></b><small></small></div></div></td>
+      <td><span class="tag"></span></td>
+      <td class="date"></td>
+      <td class="numeric"></td>
+      <td><div class="actions">
+        <button class="edit"><i data-icon="edit"></i></button>
+        <button class="delete"><i data-icon="trash"></i></button>
+      </div></td>
+    </tr>
+  </template>
+
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="form" novalidate>
+      <div class="dialogTitle">
+        <h2 id="editorTitle">Add expense</h2>
+        <button type="button" class="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <label>Description
+        <input name="description" required maxlength="60" placeholder="e.g. Chicken rice" autofocus>
+      </label>
+      <label>Amount (RM)
+        <input name="amount" inputmode="decimal" required maxlength="12" placeholder="0.00">
+      </label>
+      <div class="pair">
+        <label>Category<select name="category"></select></label>
+        <label>Date<input type="date" name="date" required min="1900-01-01" max="9999-12-31"></label>
+      </div>
+      <p role="alert" id="error"></p>
+      <div class="dialogActions">
+        <button type="button" class="secondary close">Cancel</button>
+        <button class="primary" id="save">Add expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="dialogTitle">
+      <h2 id="guideTitle">Quick guide</h2>
+      <button class="close" aria-label="Close guide"><i data-icon="close"></i></button>
+    </div>
+    <p>Spendly starts with sample expenses for this month. Use fictional data for this demo.</p>
+    <ol>
+      <li>Choose <b>Add expense</b>. Try Lunch for RM 12.50 under Food.</li>
+      <li>Click a category in the chart legend to see its expenses. Click it again to clear the filter. The overview always covers the whole month.</li>
+      <li>Use the pencil to edit a record or the bin to delete it. Switch months with the arrows.</li>
+    </ol>
+    <p>Records stay in this browser at this web address. Clearing site data removes your changes.</p>
+    <div class="dialogActions"><button class="primary close">Got it</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+</body>
+</html>

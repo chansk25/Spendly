@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="160" viewBox="0 0 180 160" fill="none">
+  <defs>
+    <linearGradient id="spine" x2=".95" y2=".65">
+      <stop stop-color="#47dfb1"/>
+      <stop offset=".28" stop-color="#0fa488"/>
+      <stop offset="1" stop-color="#006456"/>
+    </linearGradient>
+    <linearGradient id="leather" x2=".85" y2="1">
+      <stop stop-color="#a2ffcd"/>
+      <stop offset=".46" stop-color="#59eab1"/>
+      <stop offset="1" stop-color="#13b89a"/>
+    </linearGradient>
+    <linearGradient id="card" x2="1" y2=".65">
+      <stop stop-color="#a8c9ff"/>
+      <stop offset="1" stop-color="#7774db"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#ffffec"/>
+      <stop offset=".66" stop-color="#e1f8e8"/>
+      <stop offset="1" stop-color="#84cba9"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".68" y2="1">
+      <stop stop-color="#fff7ad"/>
+      <stop offset=".5" stop-color="#ffdb60"/>
+      <stop offset="1" stop-color="#ffa62f"/>
+    </linearGradient>
+    <linearGradient id="lip" x2=".3" y2="1">
+      <stop stop-color="#efffdb"/>
+      <stop offset="1" stop-color="#83eeb8"/>
+    </linearGradient>
+    <path id="spark" d="M0-10C1-2 2-1 9 0 2 1 1 2 0 10-1 2-2 1-9 0-2-1-1-2 0-10Z"/>
+  </defs>
+  <ellipse cx="93" cy="146" rx="62" ry="7" fill="#002b29" opacity=".42"/>
+  <g transform="rotate(-10 90 95)">
+    <!-- Folded back and the opening of the wallet -->
+    <rect x="20" y="44" width="130" height="92" rx="14" fill="url(#spine)"/>
+    <path d="M145 48H35a10 10 0 0 0 0 20h110Z" fill="#07594d"/>
+    <path d="M147 48H35a10 10 0 0 0-10 10" stroke="#8bf2c6" stroke-width="1.6"/>
+    <!-- Card and receipt -->
+    <g transform="rotate(-12 75 65)">
+      <rect x="43" y="22" width="78" height="51" rx="7" fill="url(#card)" stroke="#cadfff" stroke-width="1.4"/>
+      <path d="M43 32h78v10H43Z" fill="#414990"/>
+      <rect x="51" y="48" width="15" height="10" rx="2.5" fill="#ffe091"/>
+    </g>
+    <g transform="rotate(22 107 65)">
+      <path d="M83 72V18l5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4 5 4 5-4v54Z" fill="url(#paper)"/>
+      <path d="M92 31h20m7 0h5M92 38h15m12 0h5M92 45h18m9 0h5" stroke="#89bdab" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M91 53h34" stroke="#74af9a" stroke-width="1.5" stroke-dasharray="3 2"/>
+    </g>
+    <!-- Raised front panel -->
+    <rect x="27" y="63" width="129" height="82" rx="13" fill="#027a69"/>
+    <rect x="26" y="59" width="129" height="82" rx="13" fill="url(#leather)"/>
+    <path d="M26 75v-3a13 13 0 0 1 13-13h103a13 13 0 0 1 13 13" stroke="#c2ffdb" stroke-width="2"/>
+    <rect x="33" y="66" width="115" height="68" rx="8" stroke="#117960" stroke-opacity=".43" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 4"/>
+    <path d="M156 87h-28a16 16 0 0 0 0 32h28a5 5 0 0 0 5-5V92Z" fill="#037364" opacity=".6"/>
+    <path d="M155 78q7 1 7 9v21a6 6 0 0 1-6 6h-27a15 15 0 0 1 0-30h26Z" fill="#089879"/>
+    <path d="M155 83q6 0 7 5v18a6 6 0 0 1-6 6h-27a14.5 14.5 0 0 1 0-29Z" fill="url(#lip)"/>
+    <path d="M115 97a14 14 0 0 1 14-14h26" stroke="#efffe8" stroke-width="1.6"/>
+    <circle cx="130" cy="98" r="7" fill="#068472"/>
+    <circle cx="130" cy="96.5" r="5" fill="url(#gold)"/>
+  </g>
+  <!-- Coin standing in front of the left corner -->
+  <g transform="rotate(-19 31 117)">
+    <ellipse cx="34" cy="120" rx="23" ry="25" fill="#d87b1b"/>
+    <ellipse cx="30" cy="117" rx="23" ry="25" fill="url(#gold)" stroke="#ffed94" stroke-width="1.5"/>
+    <ellipse cx="30" cy="117" rx="18" ry="20" stroke="#e59823" stroke-width="2"/>
+    <use href="#spark" transform="translate(30 117) scale(1.34)" fill="#e6911d"/>
+    <use href="#spark" transform="translate(30 119) scale(1.06)" fill="#fffaad"/>
+  </g>
+  <use href="#spark" transform="translate(18 34)" fill="#bdffda"/>
+  <use href="#spark" transform="translate(160 19) scale(.88)" fill="#ffdf81"/>
+  <use href="#spark" transform="translate(171 33) scale(.48)" fill="#a0ffdb"/>
+</svg>
