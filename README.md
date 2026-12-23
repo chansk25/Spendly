@@ -70,7 +70,7 @@ Node.js 18 or newer is only needed for the optional built-in test runner.
 node --test tests/expenses.test.cjs
 ```
 
-The five tests cover conversion, invalid inputs, decimal addition, category subtotals and removing a selected record by ID.
+All six tests should pass. They check conversion to sen, invalid amounts, decimal addition, category subtotals and deletion by ID. The sixth test checks the leading zero in the fractional part of RM 8.05. The result must be 805 sen. A result of 850 sen would mean RM 8.50.
 
 ## Design choices and limits
 
@@ -80,5 +80,5 @@ Data is tied to one browser profile and origin. Clearing site data removes chang
 
 ## AI assistance
 
-ChatGPT helped compare project ideas and plan the scope. Codex generated the prototype, SVG artwork, tests, Docker configuration and documentation. It also assisted with installing Docker Desktop and WSL, running the container and checking browser interactions. All records in this repository are fictional.
+ChatGPT helped compare project ideas and plan the scope. Codex generated the prototype, SVG artwork, initial five tests, Docker configuration and documentation. It also assisted with installing Docker Desktop and WSL, running the container and checking browser interactions. I used a Codex exercise to add a sixth test, checked the expected value for RM 8.05 and ran all six tests. All records in this repository are fictional.
 

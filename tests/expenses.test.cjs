@@ -42,3 +42,7 @@ test('Delete from a filtered view by ID and keep the other categories', () => {
   assert.equal(totalSen(remaining), 2750);
   assert.equal(totalSen(filterByCategory(remaining, 'Food')), 1250);
 });
+
+test('Convert RM 8.05 to sen correctly', () => {
+  assert.equal(parseSen('8.05'), 805);
+});
